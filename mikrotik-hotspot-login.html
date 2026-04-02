@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NepalBoost WiFi - Hotspot Login</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --text: #0f172a;
+            --muted: #64748b;
+            --card: #ffffff;
+            --bg: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(6, 182, 212, 0.14), transparent 35%),
+                linear-gradient(160deg, #0f172a 0%, #1e293b 35%, #0b1220 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .left-panel,
+        .login-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(2, 6, 23, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+        }
+
+        .banner {
+            background: linear-gradient(120deg, #1d4ed8 0%, #2563eb 45%, #06b6d4 100%);
+            color: #fff;
+            padding: 34px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            right: -50px;
+            bottom: -60px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .banner h1 {
+            font-size: 30px;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            max-width: 500px;
+        }
+
+        .banner p {
+            opacity: 0.95;
+            max-width: 560px;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .banner-meta {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .meta-pill {
+            font-size: 12px;
+            padding: 8px 11px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .sections {
+            padding: 22px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            background: linear-gradient(180deg, #f8fbff 0%, #f8fafc 100%);
+        }
+
+        .feature {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .feature h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .footer-note {
+            padding: 16px 22px 22px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .login-head {
+            padding: 24px 24px 10px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .login-head .wifi {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .login-head h2 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .login-head p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .alert {
+            margin: 14px 24px 0;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            color: #075985;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .login-body {
+            padding: 20px 24px 24px;
+        }
+
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 13px 14px;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+
+        .input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+            outline: none;
+        }
+
+        .btn {
+            margin-top: 6px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 55%, var(--accent) 100%);
+            color: #fff;
+            padding: 13px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+        }
+
+        .quick-links {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quick-link {
+            text-decoration: none;
+            text-align: center;
+            font-size: 12px;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 8px;
+            background: #f8fafc;
+        }
+
+        .terms {
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .terms a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .credit {
+            margin-top: 12px;
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        @media (max-width: 920px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sections {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <section class="left-panel">
+            <div class="banner">
+                <span class="badge">⚡ Ultra Fast · Secure · Reliable</span>
+                <h1>Welcome to NepalBoost Smart Hotspot</h1>
+                <p>Stay connected with high-speed internet for streaming, browsing, work and social apps. Login below and start surfing instantly.</p>
+                <div class="banner-meta">
+                    <span class="meta-pill">📡 Strong Coverage</span>
+                    <span class="meta-pill">🛡️ Protected Access</span>
+                    <span class="meta-pill">🎬 HD Streaming Ready</span>
+                </div>
+            </div>
+
+            <div class="sections">
+                <article class="feature">
+                    <h3>🚀 Fast Performance</h3>
+                    <p>Optimized bandwidth profiles for smooth video calls, streaming and downloads.</p>
+                </article>
+                <article class="feature">
+                    <h3>🔐 Safe Connection</h3>
+                    <p>Authenticated hotspot access through secure RADIUS policies and controlled sessions.</p>
+                </article>
+                <article class="feature">
+                    <h3>🎁 Special Offers</h3>
+                    <p>Ask support for daily, weekly or premium access packages based on your needs.</p>
+                </article>
+                <article class="feature">
+                    <h3>🛠️ 24/7 Support</h3>
+                    <p>Facing issues? Our team can quickly help with login, plan upgrade and connectivity.</p>
+                </article>
+            </div>
+
+            <div class="footer-note">
+                Need assistance? Reach us at <strong>support@nepalboost.com</strong> or contact your hotspot operator.
+            </div>
+        </section>
+
+        <section class="login-card">
+            <div class="login-head">
+                <div class="wifi">📶</div>
+                <h2>Hotspot Login</h2>
+                <p>Use your username and password to connect</p>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <div class="login-body">
+                <form id="loginForm" action="$(link-login-only)" method="post">
+                    <input type="hidden" name="dst" value="$(link-orig)" />
+                    <input type="hidden" name="popup" value="true" />
+
+                    <div class="input-group">
+                        <label for="username">👤 Username</label>
+                        <input class="input" type="text" id="username" name="username" placeholder="Enter username" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">🔒 Password</label>
+                        <input class="input" type="password" id="password" name="password" placeholder="Enter password" required />
+                    </div>
+
+                    <button type="submit" class="btn">Connect to Internet</button>
+                </form>
+
+                <div class="quick-links">
+                    <a class="quick-link" href="#">📋 Terms of Service</a>
+                    <a class="quick-link" href="#">🔎 Privacy Policy</a>
+                </div>
+
+                <div class="terms">
+                    By connecting, you agree to NepalBoost network usage and fair access policy.
+                </div>
+
+                <div class="credit">Powered by NepalBoost • MikroTik + FreeRADIUS</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get("error");
+        const message = urlParams.get("message");
+        const alertDiv = document.getElementById("alert");
+
+        if (error) {
+            alertDiv.className = "alert alert-error";
+            alertDiv.style.display = "block";
+            switch (error) {
+                case "1":
+                    alertDiv.textContent = "Invalid username or password.";
+                    break;
+                case "2":
+                    alertDiv.textContent = "Session timeout. Please login again.";
+                    break;
+                case "3":
+                    alertDiv.textContent = "Your account has expired.";
+                    break;
+                default:
+                    alertDiv.textContent = "Login failed. Please try again.";
+            }
+        }
+
+        if (message) {
+            alertDiv.className = "alert alert-info";
+            alertDiv.style.display = "block";
+            alertDiv.textContent = message;
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (!username || !password) {
+                e.preventDefault();
+                alertDiv.className = "alert alert-error";
+                alertDiv.style.display = "block";
+                alertDiv.textContent = "Please fill in all fields.";
+            }
+        });
+    </script>
+</body>
+</html>
