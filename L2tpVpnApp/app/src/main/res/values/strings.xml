@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">L2TP VPN</string>
+    <string name="header_subtitle">Secure L2TP/IPSec connection with a cleaner, simpler setup flow.</string>
+    <string name="status_ready">Ready to connect</string>
+    <string name="connection_details">Connection details</string>
+    <string name="connection_details_subtitle">Enter your server information and credentials to start the tunnel.</string>
+    <string name="hint_server">Server address</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_psk">Pre-shared key (IPSec secret)</string>
+    <string name="auto_connect">Auto-connect on boot</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="native_vpn_title">Use Android built-in L2TP/IPSec settings</string>
+    <string name="native_vpn_action">Open</string>
+    <string name="logs_title">Connection logs</string>
+    <string name="logs_subtitle">Live connection messages and troubleshooting details appear here.</string>
+    <string name="log_placeholder">Connection log will appear here…</string>
+</resources>
