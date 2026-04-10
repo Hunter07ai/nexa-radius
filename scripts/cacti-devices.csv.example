@@ -1,0 +1,4 @@
+description,ip,template_id,snmp_version,community,poller_id,site_id,avail,ping_method,ping_port,ping_timeout,ping_retries
+Core Router 1,192.168.1.1,5,2,public,1,1,pingsnmp,icmp,,500,2
+Access Switch 1,192.168.1.10,1,2,public,1,1,pingsnmp,icmp,,500,2
+Linux Server 1,192.168.1.20,8,2,public,1,1,pingsnmp,icmp,,500,2
